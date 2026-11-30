@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Той чакыруусу — Медербек &amp; Салиха</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3ece0; font-family: 'EB Garamond', Georgia, serif; }
+  a { color: #8a6a3c; }
+  a:hover { color: #6e5430; }
+
+  .page { max-width: 480px; margin: 0 auto; background: #faf5ea; position: relative; color: #3b332b; overflow: hidden; min-height: 100vh; }
+
+  .cover {
+    position: fixed; inset: 0; z-index: 50; max-width: 480px; margin: 0 auto; background: #faf5ea;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    text-align: center; padding: 32px; transition: opacity 0.9s ease;
+  }
+  .cover.opened { opacity: 0; pointer-events: none; }
+  .cover-label { font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 5px; color: #9a8d78; text-transform: uppercase; }
+  .cover-names { font-family: 'Playfair Display', serif; font-size: 20px; color: #3b332b; }
+  .open-btn {
+    margin-top: 8px; background: none; border: none; border-bottom: 1px solid #a9834f; color: #8a6a3c;
+    font-family: 'EB Garamond', serif; font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 2px; cursor: pointer;
+  }
+
+  .flourish { padding-top: 56px; display: flex; justify-content: center; }
+
+  .section { padding: 24px 36px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  h1.title { margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 27px; color: #3b332b; }
+  .divider { width: 54px; height: 1px; background: #c9a85f; }
+  .names-block { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .script-name { font-family: 'Mrs Saint Delafield', cursive; font-size: 56px; line-height: 1; color: #6e5430; }
+  .amp { font-family: 'Playfair Display', serif; font-size: 18px; color: #a9834f; }
+  .invite-text { margin: 0; font-size: 18px; line-height: 1.6; color: #4d443a; max-width: 340px; }
+  .hosts-label { font-family: 'Playfair Display', serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #9a8d78; }
+  .hosts-names { font-family: 'Mrs Saint Delafield', cursive; font-size: 32px; color: #6e5430; }
+
+  .date-section { padding: 48px 32px 8px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .date-card {
+    width: 100%; max-width: 360px; background: #fffdf8; border: 1px solid #e7dcc4; border-radius: 6px;
+    padding: 28px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .date-label { font-family: 'Playfair Display', serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #9a8d78; }
+  .date-month { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 30px; color: #3b332b; }
+  .date-year { font-size: 15px; color: #9a8d78; margin-top: -10px; }
+  .weekdays, .calendar { width: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .weekdays { margin-top: 6px; }
+  .weekday { text-align: center; font-size: 11px; letter-spacing: 1px; color: #a9834f; font-weight: 600; }
+  .day-cell { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+  .day-num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .day-num.selected { background: #a9834f; color: #fff; }
+  .day-time { margin-top: 8px; font-family: 'Playfair Display', serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #6e5430; }
+
+  .countdown { display: flex; gap: 10px; }
+  .cd-unit { width: 66px; background: #fffdf8; border: 1px solid #e7dcc4; border-radius: 6px; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .cd-value { font-family: 'Playfair Display', serif; font-size: 19px; color: #6e5430; }
+  .cd-label { font-size: 10px; letter-spacing: 1px; color: #9a8d78; text-transform: uppercase; }
+  .cd-note { font-size: 12px; color: #9a8d78; letter-spacing: 1px; }
+
+  .venue-section { padding: 48px 36px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  h2.venue-title { margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 24px; color: #3b332b; }
+  .venue-kind { font-family: 'Playfair Display', serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #9a8d78; margin-top: 8px; }
+  .venue-name { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 26px; color: #6e5430; }
+  .venue-address { margin: 4px 0 0; font-size: 16px; line-height: 1.6; color: #4d443a; max-width: 300px; }
+  .map-btn {
+    margin-top: 10px; display: inline-block; border: 1px solid #a9834f; border-radius: 30px; padding: 12px 28px;
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; color: #6e5430;
+  }
+
+  .footer { padding: 56px 36px 64px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .footer-note { margin: 10px 0 0; font-size: 15px; color: #8a7f6f; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Cover / envelope -->
+  <div class="cover" id="cover">
+    <div class="cover-label">Сизге кат</div>
+
+    <svg width="150" height="110" viewBox="0 0 150 110" fill="none" role="img" aria-label="Жабык кат">
+      <rect x="8" y="38" width="134" height="34" rx="4" fill="#fffdf8" stroke="#d8c7a4" stroke-width="1.5"></rect>
+      <path d="M12 40 L75 10 L138 40" stroke="#d8c7a4" stroke-width="1.5" fill="none"></path>
+      <line x1="20" y1="55" x2="60" y2="55" stroke="#e7dcc4" stroke-width="2"></line>
+      <circle cx="75" cy="55" r="16" fill="#efe2c4" stroke="#c9a85f" stroke-width="1.5"></circle>
+      <text x="75" y="60" text-anchor="middle" font-family="'Playfair Display', serif" font-size="13" fill="#8a6a3c">М &amp; С</text>
+    </svg>
+
+    <div class="cover-names">Медербек &amp; Салиха</div>
+
+    <button class="open-btn" id="openBtn">Ачуу үчүн басыңыз</button>
+  </div>
+
+  <div class="flourish">
+    <svg width="90" height="40" viewBox="0 0 90 40" fill="none" aria-hidden="true">
+      <path d="M2 20 C 25 2, 65 2, 88 20" stroke="#c9a85f" stroke-width="1" fill="none"></path>
+      <circle cx="45" cy="20" r="3" fill="#c9a85f"></circle>
+    </svg>
+  </div>
+
+  <!-- Greeting -->
+  <div class="section">
+    <h1 class="title">Урматтуу коноктор!</h1>
+    <div class="divider"></div>
+    <div class="names-block">
+      <div class="script-name">Медербек</div>
+      <div class="amp">&amp;</div>
+      <div class="script-name">Салиха</div>
+    </div>
+    <p class="invite-text">Сиздерди бизге кошулуп, өмүрүбүздөгү эң бактылуу күндүн кубанычын бөлүшүүгө чын жүрөктөн чакырабыз!</p>
+    <div style="margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+      <div class="hosts-label">Той ээлери</div>
+      <div class="hosts-names">Рустам &amp; Гулипа</div>
+    </div>
+  </div>
+
+  <!-- Date / calendar -->
+  <div class="date-section">
+    <div class="date-card">
+      <div class="date-label">Той күнү</div>
+      <div class="date-month">Декабрь</div>
+      <div class="date-year">2026</div>
+
+      <div class="weekdays">
+        <div class="weekday">Дш</div><div class="weekday">Шш</div><div class="weekday">Шр</div>
+        <div class="weekday">Бш</div><div class="weekday">Жм</div><div class="weekday">Иш</div><div class="weekday">Жк</div>
+      </div>
+
+      <div class="calendar" id="calendar"></div>
+
+      <div class="day-time">Шейшемби · 17:00</div>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="cd-unit"><div class="cd-value" id="cd-days">00</div><div class="cd-label">Күн</div></div>
+      <div class="cd-unit"><div class="cd-value" id="cd-hours">00</div><div class="cd-label">Саат</div></div>
+      <div class="cd-unit"><div class="cd-value" id="cd-mins">00</div><div class="cd-label">Мүнөт</div></div>
+      <div class="cd-unit"><div class="cd-value" id="cd-secs">00</div><div class="cd-label">Секунд</div></div>
+    </div>
+    <div class="cd-note">Тоюга чейин калды</div>
+  </div>
+
+  <!-- Venue -->
+  <div class="venue-section">
+    <svg width="90" height="40" viewBox="0 0 90 40" fill="none" aria-hidden="true">
+      <path d="M2 20 C 25 2, 65 2, 88 20" stroke="#c9a85f" stroke-width="1" fill="none"></path>
+      <circle cx="45" cy="20" r="3" fill="#c9a85f"></circle>
+    </svg>
+
+    <h2 class="venue-title">Той өтүүчү жай</h2>
+    <div class="venue-kind">Ресторан</div>
+    <div class="venue-name">«Рамазан»</div>
+    <p class="venue-address">Ош шаары, Проектируемая 1-я көчөсү, 36 (1-кабат)</p>
+
+    <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Ramazan+restaurant+Osh+Kyrgyzstan" target="_blank" rel="noopener">Картадан ачуу</a>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="divider"></div>
+    <div class="hosts-label">Той ээлери</div>
+    <div class="hosts-names">Рустам &amp; Гулипа</div>
+    <p class="footer-note">Сизди күтөбүз!</p>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('openBtn').addEventListener('click', function () {
+    document.getElementById('cover').classList.add('opened');
+  });
+
+  // Calendar for December 2026 (Mon-start week), 15th highlighted
+  var rawDays = [
+    null, 1, 2, 3, 4, 5, 6,
+    7, 8, 9, 10, 11, 12, 13,
+    14, 15, 16, 17, 18, 19, 20,
+    21, 22, 23, 24, 25, 26, 27,
+    28, 29, 30, 31, null, null, null
+  ];
+  var calendarEl = document.getElementById('calendar');
+  rawDays.forEach(function (d) {
+    var cell = document.createElement('div');
+    cell.className = 'day-cell';
+    if (d !== null) {
+      var num = document.createElement('div');
+      num.className = 'day-num' + (d === 15 ? ' selected' : '');
+      num.textContent = d;
+      cell.appendChild(num);
+    }
+    calendarEl.appendChild(cell);
+  });
+
+  // Countdown to 15 December 2026, 17:00 Bishkek time (UTC+6)
+  var target = new Date('2026-12-15T17:00:00+06:00').getTime();
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    var totalSec = Math.floor(diff / 1000);
+    var days = Math.floor(totalSec / 86400);
+    var hours = Math.floor((totalSec % 86400) / 3600);
+    var mins = Math.floor((totalSec % 3600) / 60);
+    var secs = totalSec % 60;
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = pad(hours);
+    document.getElementById('cd-mins').textContent = pad(mins);
+    document.getElementById('cd-secs').textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
